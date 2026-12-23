@@ -22,12 +22,12 @@ document.fonts.add(card_font);
 document.fonts.add(card_font_bold);
 
 // create card
-function createCard() {
+async function createCard() {
   // create card
   ctx.reset();
 
   /* IMAGE MAIN */
-  ctx.drawImage(uploadImage(input_mapping.get("image"), "img/wolf_nobackground.png"), 100, 0, 400, 500);
+  ctx.drawImage(await uploadImage(input_mapping.get("image"), "img/wolf_nobackground.png"), 100, 0, 400, 500);
 
   /* AREAS */
   ctx.fillStyle = "#000";
@@ -35,19 +35,12 @@ function createCard() {
   ctx.fillRect(0, 500, 500, 200);
 
   /* IMAGE SYMBOL */
-  //ctx.drawImage(setImage("img/heart.png"), 20, 20, 60, 60);
+  //ctx.drawImage(await setImage("img/heart.png"), 20, 20, 60, 60);
 
   /* AREAS BORDERS */
   ctx.fillStyle = "#FFF";
   ctx.strokeStyle = "#FFF";
   ctx.lineWidth = 2;
-
-  // ctx.beginPath();
-  // ctx.moveTo(500, 50);
-  // ctx.lineTo(150, 50);
-  // ctx.arcTo(100, 50, 100, 100, 10*Math.PI);
-  // ctx.lineTo(100, 700);
-  // ctx.stroke();
 
   ctx.fillRect(100, 500, 400, 2);
   ctx.fillRect(100, 0, 2, 700);
@@ -118,25 +111,29 @@ image.hidden = true;
 document.body.appendChild(image);
 
 // upload image
-function uploadImage(input_image, default_image_src) {
+async function uploadImage(input_image, default_image_src) {
   const uploadImage = document.getElementById("dummy-image");
-  uploadImage.src = "";
+  const image_src = input_image.files.length === 0 ? default_image_src : URL.createObjectURL(input_image.files[0]);
 
-  if(input_image.files.length === 0) {
-    uploadImage.src = default_image_src;
-  } else if (input_image.accept.split(", ").includes(input_image.files[0].type)) {
-    uploadImage.src = URL.createObjectURL(input_image.files[0]);
-  }
-
-  return uploadImage;
+  if(uploadImage.src == image_src) {
+    return uploadImage;
+  } else return new Promise((resolve, reject) => {
+    uploadImage.onload = () => resolve(uploadImage);
+    uploadImage.onerror = reject;
+    uploadImage.src = image_src;
+  });
 }
 
 // set image
-function setImage(image_src) {
+async function setImage(image_src) {
   const setImage = document.getElementById("dummy-image");
-  setImage.src = "";
-  setImage.src = image_src;
-  return setImage;
+  if(setImage.src == image_src) {
+    return setImage;
+  } else return new Promise((resolve, reject) => {
+    setImage.onload = () => resolve(setImage);
+    setImage.onerror = reject;
+    setImage.src = image_src;
+  });
 }
 
 // fill text wrapped
