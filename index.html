@@ -1,0 +1,112 @@
+<!doctype html>
+<html class="no-js" lang="">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FORLORN</title>
+  <link rel="stylesheet" href="css/style.css">
+  <meta name="description" content="">
+
+<!--  <meta property="og:title" content="">-->
+<!--  <meta property="og:type" content="">-->
+<!--  <meta property="og:url" content="">-->
+<!--  <meta property="og:image" content="">-->
+<!--  <meta property="og:image:alt" content="">-->
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.png">
+
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#fafafa">
+</head>
+
+<body>
+  <!-- HEADER -->
+  <header>
+    <a id="header-title" href="">
+      <img src="icon.png">
+      <h1>FORLORN</h1>
+    </a>
+    <nav>
+      <a class="navbutton" href="#main-content">MAIN</a>
+      <a class="navbutton" href="#cards-content">CARDS</a>
+      <a class="navbutton" href="#about-content">ABOUT</a>
+    </nav>
+  </header>
+  <!-- APP -->
+  <div id="app">
+    <div id="content">
+      <!-- MAIN -->
+      <div id="main-content">
+        <br><br>
+        <hr>
+        <h2>WHAT IS FORLORN?</h2>
+        <p>FORLORN is a yet to be released Table Top Roleplaying Game (TTRPG). That is: It is the type of game best played with a group of friends together.</p>
+        <p>It will be played with cards and will be all about survival and uncovering the secrets of a dark world while navigating the horrors that lurk there.</p>
+        <p class="strong">FORLORN is still in active development. More later.</p>
+        <hr>
+        <h2>WHAT DOES IT LOOK LIKE?</h2>
+        <p>Well, something like this:</p>
+        <img src="img/wolf_nobackground.png">
+<!--        <p>And it sounds like this:</p>-->
+<!--        <iframe data-testid="embed-iframe" src="https://open.spotify.com/embed/playlist/7KUsuZAt4DaeLG6MmYyElu?utm_source=generator&theme=0&si=d35c396265194432" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>-->
+        <p>Though strong in horror themes, FORLORN is mainly inspired by Scandinavian and Eastern-European folklore. More info later.</p>
+        <hr>
+        <h2>WOW HOW CAN I LEARN MORE?</h2>
+        <p>Follow the project on <a href="https://www.instagram.com/forlornrpg/">Instagram</a>! More channels will follow in the future.</p>
+        <hr>
+      </div>
+      <!-- CARDS -->
+      <div id="cards-content">
+        <br><br>
+        <hr>
+        <p>Create your own FORLORN card with the below tool:</p>
+        <canvas id="card-canvas" width="500" height="700"></canvas>
+        <div id="card-buttons">
+          <button id="card-save">save</button>
+          <button id="card-reset">reset</button>
+        </div>
+        <form id="card-controls">
+          <label>Title: <input type="text" name="title" id="card-title" value="Hungry Wolf"></label>
+<!--          <div class="row">Type:-->
+<!--            <label>Creature<input type="radio" name="type" value="creature"></label>-->
+<!--            <label>Equipment<input type="radio" name="type" value="equipment"></label>-->
+<!--          </div>-->
+          <label>Half action: <input type="textarea" name="half-action" id="card-half-action" value="Attack / Move"></label>
+          <label>Full action: <input type="textarea" name="full-action" id="card-full-action" value="Howl (Range 1): Allied wolves regain 4 HP"></label>
+          <label>Image: <input type="file" name="image" id="card-image" accept="image/png, image/jpeg"/></label>
+          <label>HP: <input type="text" name="hp" id="card-hp" value="6"></label>
+          <label>Attack: <input type="text" name="attack" id="card-attack" value="3"></label>
+          <label>Move: <input type="text" name="move" id="card-move" value="Normal: 2/Rough: 1"></label>
+        </form>
+        <hr>
+      </div>
+      <!-- ABOUT -->
+      <div id="about-content">
+        <br><br>
+        <hr>
+        <h2>TO BE COMPLETED</h2>
+        <hr>
+      </div>
+    </div>
+  </div>
+  <div inert id="background"></div>
+  <!-- FOOTER -->
+  <footer>
+    <p>FORLORN is made by Tom Smitjes, Max Muijlkens and Dominique Philipse</p>
+  </footer>
+  <!-- SCRIPTS -->
+  <script inert src="js/app.js"></script>
+  <svg inert xmlns="http://www.w3.org/2000/svg" version="1.1" height="0" width="0">
+    <defs>
+      <filter id="squiggle">
+        <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="4" />
+        <feDisplacementMap in="SourceGraphic" scale="10" />
+      </filter>
+    </defs>
+  </svg>
+</body>
+
+</html>

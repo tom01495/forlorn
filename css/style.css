@@ -1,0 +1,465 @@
+/*! HTML5 Boilerplate v9.0.1 | MIT License | https://html5boilerplate.com/ */
+
+@font-face {
+  font-family: "AAKSAR";
+  src: url("./font/AAKSARAANNORDVIK.otf");
+}
+
+@font-face {
+  font-family: "Norse";
+  src: url("./font/Norse.otf");
+}
+
+@font-face {
+  font-family: "NorseBold";
+  src: url("./font/Norse-Bold.otf");
+}
+
+@font-face {
+  font-family: "Wraven";
+  src: url("./font/Wolves and Raven.ttf");
+  font-weight: bold;
+}
+
+@font-face {
+  font-family: "Wruin";
+  src: url("./font/Wolves and Ruin.ttf");
+}
+
+@font-face {
+  font-family: "Wengraven";
+  src: url("./font/Wolves Engraven.ttf");
+}
+
+/* ==========================================================================
+   FORLORN style
+   ========================================================================== */
+
+:root {
+  /* CONSTANTS */
+  --page-width: 800px;
+  --header-height: 80px;
+  --footer-height: 80px;
+
+  /* COLORS */
+  --font-color: white;
+  --font-color-inverse: black;
+  --background-color: black;
+  --background-color-inverse: white;
+}
+
+body {
+  /* GENERAL */
+  background-color: var(--background-color);
+  line-height: 1.4;
+
+  /* FONT */
+  font-family: "Norse", sans-serif;
+  font-size: 1.8em;
+  color: var(--font-color);
+  text-align: center;
+
+  a, .strong {
+    font-family: "NorseBold", sans-serif;
+    color: var(--font-color);
+  }
+
+  /* BODY */
+  display: flex;
+  max-width: var(--page-width);
+  margin: auto;
+
+  * {
+    max-width: inherit;
+    width: 100%;
+    overflow-x: clip;
+
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.row {
+  display: inline-flex;
+  width: auto;
+
+  * {
+    margin-left: 10px;
+  }
+}
+
+label {
+  display: inline-flex;
+
+  input {
+    width: auto;
+    height: 30px;
+    margin-left: 10px;
+
+    background-color: var(--background-color);
+    border: 1px solid var(--font-color);
+
+    font-family: inherit;
+    font-size: inherit;
+    color: var(--font-color);
+  }
+
+  input[type=file]::file-selector-button {
+    display: none;
+  }
+}
+
+button {
+  cursor: pointer;
+
+  background-color: var(--background-color);
+  border: none;
+
+  font-family: "AAKSAR", sans-serif;
+  font-size: 0.8em;
+  color: var(--font-color);
+}
+
+.navbutton {
+  background: center no-repeat url("../img/border_horizontal.png");
+  background-size: contain;
+  border: none;
+  margin: 2px;
+
+  font-family: "AAKSAR", sans-serif;
+  font-size: 1.7em;
+  color: var(--font-color);
+
+  &:hover {
+    color: var(--font-color-inverse);
+    background: center no-repeat url("../img/border_horizontal_full.png");
+  }
+}
+
+/* ==========================================================================
+   FORLORN parts
+   ========================================================================== */
+
+/* HEADER */
+header {
+  display: flex;
+  position: fixed;
+  z-index: 1;
+
+  max-height: var(--header-height);
+  margin-top: 10px;
+
+  #header-title {
+    display: flex;
+    max-height: inherit;
+
+    h1 {
+      width: auto;
+      font-family: "AAKSAR", sans-serif;
+      margin-right: auto;
+    }
+
+    img {
+      width: auto;
+      max-height: inherit;
+      object-fit: contain;
+    }
+  }
+
+  nav {
+    display: flex;
+    max-height: inherit;
+
+    .navbutton {
+      height: var(--header-height);
+      width: calc(var(--header-height) * 1.75);
+
+      align-items: center;
+      justify-content: center;
+    }
+  }
+}
+
+/* APP */
+#app {
+  position: absolute;
+
+  #content {
+    width: auto;
+    padding: 0 30px;
+    margin-bottom: var(--footer-height);
+
+    #card-canvas {
+      max-width: 250px;
+      border: 1px solid var(--font-color);
+    }
+
+    #card-buttons {
+      display: flex;
+
+      button {
+        width: auto;
+      }
+    }
+  }
+}
+
+/* BACKGROUND */
+#background {
+  position: fixed;
+  z-index: 2;
+
+  height: calc(100vh - var(--footer-height));
+
+  border: 6px solid white;
+  filter: url("#squiggle");
+}
+
+footer {
+  position: fixed;
+  bottom: 0;
+
+  height: var(--footer-height);
+
+  background-color: var(--background-color);
+}
+
+/* main.css 3.0.0 | MIT License | https://github.com/h5bp/main.css#readme */
+/*
+ * What follows is the result of much research on cross-browser styling.
+ * Credit left inline and big thanks to Nicolas Gallagher, Jonathan Neal,
+ * Kroc Camen, and the H5BP dev community and team.
+ */
+
+/* ==========================================================================
+   Base styles: opinionated defaults
+   ========================================================================== */
+
+/*
+ * Remove text-shadow in selection highlight:
+ * https://twitter.com/miketaylr/status/12228805301
+ *
+ * Customize the background color to match your design.
+ */
+
+::-moz-selection {
+  background: #b3d4fc;
+  text-shadow: none;
+}
+
+::selection {
+  background: #b3d4fc;
+  text-shadow: none;
+}
+
+/*
+ * A better looking default horizontal rule
+ */
+
+hr {
+  display: block;
+  height: 1px;
+  border: 0;
+  border-top: 1px solid #ccc;
+  margin: 1em 0;
+  padding: 0;
+}
+
+/*
+ * Remove the gap between audio, canvas, iframes,
+ * images, videos and the bottom of their containers:
+ * https://github.com/h5bp/html5-boilerplate/issues/440
+ */
+
+audio,
+canvas,
+iframe,
+img,
+svg,
+video {
+  vertical-align: middle;
+}
+
+/*
+ * Remove default fieldset styles.
+ */
+
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+ * Allow only vertical resizing of textareas.
+ */
+
+textarea {
+  resize: vertical;
+}
+
+/* ==========================================================================
+   Author's custom styles
+   ========================================================================== */
+
+/* ==========================================================================
+   Helper classes
+   ========================================================================== */
+
+/*
+ * Hide visually and from screen readers
+ */
+
+.hidden,
+[hidden] {
+  display: none !important;
+}
+
+/*
+ * Hide only visually, but have it available for screen readers:
+ * https://snook.ca/archives/html_and_css/hiding-content-for-accessibility
+ *
+ * 1. For long content, line feeds are not interpreted as spaces and small width
+ *    causes content to wrap 1 word per line:
+ *    https://medium.com/@jessebeach/beware-smushed-off-screen-accessible-text-5952a4c2cbfe
+ */
+
+.visually-hidden {
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+  /* 1 */
+}
+
+/*
+ * Extends the .visually-hidden class to allow the element
+ * to be focusable when navigated to via the keyboard:
+ * https://www.drupal.org/node/897638
+ */
+
+.visually-hidden.focusable:active,
+.visually-hidden.focusable:focus {
+  clip: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  position: static;
+  white-space: inherit;
+  width: auto;
+}
+
+/*
+ * Hide visually and from screen readers, but maintain layout
+ */
+
+.invisible {
+  visibility: hidden;
+}
+
+/*
+ * Clearfix: contain floats
+ *
+ * The use of `table` rather than `block` is only necessary if using
+ * `::before` to contain the top-margins of child elements.
+ */
+
+.clearfix::before,
+.clearfix::after {
+  content: "";
+  display: table;
+}
+
+.clearfix::after {
+  clear: both;
+}
+
+/* ==========================================================================
+   EXAMPLE Media Queries for Responsive Design.
+   These examples override the primary ('mobile first') styles.
+   Modify as content requires.
+   ========================================================================== */
+
+@media only screen and (min-width: 35em) {
+  /* Style adjustments for viewports that meet the condition */
+}
+
+@media print,
+  (-webkit-min-device-pixel-ratio: 1.25),
+  (min-resolution: 1.25dppx),
+  (min-resolution: 120dpi) {
+  /* Style adjustments for high resolution devices */
+}
+
+/* ==========================================================================
+   Print styles.
+   Inlined to avoid the additional HTTP request:
+   https://www.phpied.com/delay-loading-your-print-css/
+   ========================================================================== */
+
+@media print {
+  *,
+  *::before,
+  *::after {
+    background: #fff !important;
+    color: #000 !important;
+    /* Black prints faster */
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  a,
+  a:visited {
+    text-decoration: underline;
+  }
+
+  a[href]::after {
+    content: " (" attr(href) ")";
+  }
+
+  abbr[title]::after {
+    content: " (" attr(title) ")";
+  }
+
+  /*
+   * Don't show links that are fragment identifiers,
+   * or use the `javascript:` pseudo protocol
+   */
+  a[href^="#"]::after,
+  a[href^="javascript:"]::after {
+    content: "";
+  }
+
+  pre {
+    white-space: pre-wrap !important;
+  }
+
+  pre,
+  blockquote {
+    border: 1px solid #999;
+    page-break-inside: avoid;
+  }
+
+  tr,
+  img {
+    page-break-inside: avoid;
+  }
+
+  p,
+  h2,
+  h3 {
+    orphans: 3;
+    widows: 3;
+  }
+
+  h2,
+  h3 {
+    page-break-after: avoid;
+  }
+}
+
