@@ -1,6 +1,6 @@
 // card canvas
 const card = document.getElementById('card-canvas');
-const ctx = card.getContext("2d");
+const ctx = card.getContext("2d", {alpha: false});
 
 // card controls
 const card_controls = document.getElementById('card-controls');
@@ -27,15 +27,15 @@ async function createCard() {
   ctx.reset();
 
   /* IMAGE MAIN */
-  ctx.drawImage(await uploadImage(input_mapping.get("image"), "img/wolf_nobackground.png"), 100, 0, 400, 500);
+  ctx.fillStyle = "#000";
+  ctx.fillRect(0, 0, 500, 700);
+  ctx.drawImage(await uploadImage(input_mapping.get("image"), "img/wolf_nobackground.png"),
+    100 + imageX(400,500), imageY(400,500), imageWidth(400,500), imageHeight(400,500));
 
   /* AREAS */
   ctx.fillStyle = "#000";
   ctx.fillRect(0, 0, 100, 700);
   ctx.fillRect(0, 500, 500, 200);
-
-  /* IMAGE SYMBOL */
-  //ctx.drawImage(await setImage("img/heart.png"), 20, 20, 60, 60);
 
   /* AREAS BORDERS */
   ctx.fillStyle = "#FFF";
@@ -101,14 +101,19 @@ document.getElementById('card-reset').addEventListener('click', resetCard);
 document.getElementById('card-save').addEventListener('click', saveCard);
 
 /* ============================================================= */
-/* ============================================================= */
-/* HELPER FUNCTIONS */
 
 // upload image - create the initial image
 const image = new Image();
 image.id = "dummy-image";
 image.hidden = true;
 document.body.appendChild(image);
+
+const imageThin = (x,y) => (image.width/image.height) <= (x/y);
+
+const imageX = (x,y) => imageThin(x,y) ? 0.25*(x - (image.width/image.height)*y) : 0;
+const imageY = (x,y) => imageThin(x,y) ? 0 : 0.25*(y - (image.height/image.width)*x);
+const imageWidth = (x,y) => imageThin(x,y) ? 0.5*(x + (image.width/image.height)*y) : x;
+const imageHeight = (x,y) => imageThin(x,y) ? y : 0.5*(y + (image.height/image.width)*x);
 
 // upload image
 async function uploadImage(input_image, default_image_src) {
@@ -135,6 +140,19 @@ async function setImage(image_src) {
     setImage.src = image_src;
   });
 }
+
+// document.querySelectorAll('input[name="type"]').forEach(radio => {
+//   radio.addEventListener("change", (e) => {
+//     input_mapping.get("image").value = "";
+//
+//
+//
+//     createCard();
+//   });
+// });
+
+/* ============================================================= */
+/* HELPER FUNCTIONS */
 
 // fill text wrapped
 function fillTextWrapped(ctx, s, x, y, maxWidth, maxHeight, maxCharacters = 30) {
